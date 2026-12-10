@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Waybar power profile pill: prints the active power-profiles-daemon profile as
+# JSON, then again each time it changes (D-Bus signal, no polling). The menu
+# that switches it lives in power-profile-menu.xml.
+
+render() {
+    local profile
+    profile=$(powerprofilesctl get) || return
+    jq -nc --arg p "$profile" \
+        '{text: $p, alt: $p, class: $p, tooltip: "Power profile: \($p)"}'
+}
+
+render
+gdbus monitor --system --dest net.hadess.PowerProfiles |
+    while read -r line; do
+        [[ $line == *ActiveProfile* ]] && render
+    done

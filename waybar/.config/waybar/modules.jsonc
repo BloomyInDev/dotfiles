@@ -152,6 +152,27 @@
     "max-length": 50,
     "on-click": "kitty -T \"Network Manager\" -e \"nmtui\""
   },
+  // Power profile (power-profiles-daemon). Click: menu to pick a profile.
+  // Not the built-in "power-profiles-daemon" module: its click handler only
+  // cycles profiles and skips Waybar's menu code, so it can't open a menu.
+  "custom/power-profile": {
+    "exec": "~/.config/waybar/scripts/power-profile",
+    "return-type": "json",
+    "restart-interval": 5,
+    "format": "{icon}",
+    "format-icons": {
+      "performance": "\uf135",
+      "balanced": "\uf24e",
+      "power-saver": "\uf06c"
+    },
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/power-profile-menu.xml",
+    "menu-actions": {
+      "performance": "powerprofilesctl set performance",
+      "balanced": "powerprofilesctl set balanced",
+      "power-saver": "powerprofilesctl set power-saver"
+    }
+  },
   // Battery
   "battery": {
     "states": {
