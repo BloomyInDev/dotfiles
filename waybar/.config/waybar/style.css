@@ -69,6 +69,7 @@ window#waybar {
 #bluetooth,
 #custom-power-profile,
 #battery,
+#idle_inhibitor,
 #clock,
 #custom-music,
 #custom-system,
@@ -91,6 +92,7 @@ window#waybar {
 #pulseaudio.muted,
 #battery.charging,
 #battery.plugged,
+#idle_inhibitor.activated,
 #custom-notification.notification,
 #custom-notification.dnd-notification,
 #workspaces button.active {
@@ -212,6 +214,15 @@ window#waybar.empty #window {
     background-color: transparent;
     padding: 0px;
     margin: 0px;
+}
+
+/* -----------------------------------------------------
+ * Idle inhibitor - the Nerd Font zzz/coffee glyphs carry
+ * ~2px of left bearing, shift them back to the centre
+ * ----------------------------------------------------- */
+
+#idle_inhibitor {
+    padding: 2px 12px 2px 8px;
 }
 
 /* -----------------------------------------------------
