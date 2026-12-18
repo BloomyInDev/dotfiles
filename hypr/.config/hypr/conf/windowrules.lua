@@ -50,6 +50,14 @@ float_topright({ name = "bluetooth-devices", title = "^(Bluetooth Devices)$", w 
 float_sized({ name = "qalculate", title = "^(Qalculate!)$", size = { "monitor_w*0.2", "monitor_h*0.5" } })
 float_sized({ name = "clipse",    title = "^(clipse)$",     size = { 622, 652 } })
 
+rule({
+    name   = "emoji-selector",
+    match  = { class = "^(org.kde.plasma.emojier)$" },
+    float  = true,
+    size   = { 760, 520 },
+    center = true,
+})
+
 -- No size on this one, only position
 float_topright({ name = "progress-dialogs", title = ".*(Progress)$", pin = true })
 

@@ -23,7 +23,6 @@ local autostart = {
 	"clipse -listen",
 	"bitwarden-desktop",
 	"galaxybudsclient",
-	"flatpak run com.tomjwatson.Emote",
 	"kdeconnectd",
 	"kbuildsycoca6",
 	"kwalletd6",
