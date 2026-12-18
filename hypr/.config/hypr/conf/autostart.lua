@@ -11,7 +11,6 @@ local autostart = {
 	"/usr/lib/pam_kwallet_init", -- So apps that need a wallet (OpenCloud) have one
 
 	-- Desktop shell
-	("hyprctl setcursor %s %d"):format(v.cursor.theme, v.cursor.size),
 	"hypridle",
 	"waybar",
 	"hyprpaper",
@@ -27,6 +26,9 @@ local autostart = {
 	"kbuildsycoca6",
 	"kwalletd6",
 	"opencloud",
+
+	-- Reapply after session startup in case another component overrides it.
+	("sleep 2 && hyprctl setcursor %s %d"):format(v.cursor.theme, v.cursor.size),
 }
 
 hl.on("hyprland.start", function()
