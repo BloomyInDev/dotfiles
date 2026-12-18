@@ -15,6 +15,7 @@ My personal Hyprland setup, based around Arch Linux, the Hyprland suite, waybar,
 | `rofi`    | `~/.config/rofi`   | Application launcher, called from the hypr binds  |
 | `zed`     | `~/.config/zed`    | Editor settings                                   |
 | `env`     | `~/.config/environment.d` | `SSH_AUTH_SOCK` for the systemd user session |
+| `xdg-desktop-portal` | `~/.config/xdg-desktop-portal` | Portal routing: RemoteDesktop goes to `hypr-kdeconnect-fix-git` (AUR) for KDE Connect remote input |
 | `claude`  | `~/.claude`        | Claude Code settings, hooks and statusline        |
 | `agents`  | `~/.agents`        | Skills shared by every agent, linked into `~/.claude/skills` by `make claude-skills` |
 
