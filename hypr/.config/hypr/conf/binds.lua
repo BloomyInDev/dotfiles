@@ -20,7 +20,7 @@ local launchers = {
     { "Space",     apps.launcher },
     { "Tab",       apps.window_menu },
     { "O",         apps.editor },
-    { "D",         "discord" },
+    { "D",         "~/.local/share/sunbird/sunbird" },
     { "B",         apps.browser },      -- Opens the browser
     { "M",         apps.clipboard },
     { "comma",     "plasma-emojier" }, -- Emoji picker (copies only, paste yourself)
