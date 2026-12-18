@@ -120,6 +120,17 @@ local discordMute = hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = "M", windo
 bind("SHIFT + M", discordMute)
 hl.bind("XF86AudioMicMute", discordMute)
 
+-- Moonlight: capture is set to "Never" so Hyprland keeps its Super binds, and
+-- a bare Super tap is forwarded to the remote machine when Moonlight has focus.
+hl.bind("SUPER + Super_L", function()
+    local w = hl.get_active_window()
+    if w and w.class == "com.moonlight_stream.Moonlight" then
+        hl.dispatch(
+            hl.dsp.send_shortcut({ mods = "", key = "Super_L", window = "class:^(com.moonlight_stream.Moonlight)$" })
+        )
+    end
+end, { release = true })
+
 hl.bind("Print", hl.dsp.exec_cmd(apps.screenshot))
 
 -- Lock on laptop close
