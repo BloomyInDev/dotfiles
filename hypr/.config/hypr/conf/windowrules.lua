@@ -93,3 +93,22 @@ rule({
     match     = { class = "^(Spotify)$" },
     workspace = "1 silent",
 })
+
+-- KDE Connect presentation pointer: a transparent fullscreen overlay. Keep it
+-- on top of the slides without taking their fullscreen slot or the keyboard
+-- focus (slide keys from the phone must still reach the presentation).
+rule({
+    name           = "kdeconnect-presenter-overlay",
+    match          = { class = "^(org.kde.kdeconnect.daemon)$", title = "^(KDE Connect Daemon)$" },
+    float          = true,
+    pin            = true,
+    move           = { "0", "0" },
+    size           = { "monitor_w", "monitor_h" },
+    suppress_event = "fullscreen",
+    no_focus       = true,
+    decorate       = false,
+    no_blur        = true,
+    no_shadow      = true,
+    no_dim         = true,
+    animation      = "popin 100%",
+})
