@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing. Must always apply.
+description: Cut AI tells from prose that other people will read. Use when writing or editing a README, a docs page, a PR description, a blog post or a message to send, or when the user asks to unslop a text. Not for chat replies, code, code comments or commit messages.
 ---
 
 # Unslop
