@@ -115,7 +115,8 @@ window#waybar {
 
 #custom-network.disconnected,
 #custom-status.load,
-#battery.critical:not(.charging) {
+#battery.critical:not(.charging),
+#battery.empty:not(.charging) {
     background-color: @red;
     color: @crust;
 }
@@ -228,7 +229,8 @@ window#waybar.empty #window {
     }
 }
 
-#battery.critical:not(.charging) {
+#battery.critical:not(.charging),
+#battery.empty:not(.charging) {
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: linear;

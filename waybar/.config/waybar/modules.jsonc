@@ -188,7 +188,14 @@
     "states": {
       // "good": 95,
       "warning": 30,
-      "critical": 15
+      "critical": 15,
+      "empty": 5
+    },
+    // Events only match state names while a state is active, hence "empty" above.
+    // The synchronous hint merges the copies sent by the bars of other screens.
+    "events": {
+      "on-discharging-warning": "notify-send -a Battery -i battery-low -h string:x-canonical-private-synchronous:battery 'Battery low' \"$(cat /sys/class/power_supply/BAT*/capacity)% left\"",
+      "on-discharging-empty": "notify-send -a Battery -u critical -i battery-empty -h string:x-canonical-private-synchronous:battery 'Battery almost empty' \"$(cat /sys/class/power_supply/BAT*/capacity)% left, plug in now\""
     },
     "format": "{icon} {capacity}%",
     "format-charging": " {capacity}%",
