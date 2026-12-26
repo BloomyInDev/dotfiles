@@ -150,7 +150,8 @@
     "return-type": "json",
     "restart-interval": 5,
     "max-length": 50,
-    "on-click": "kitty -T \"Network Manager\" -e \"nmtui\""
+    "on-click": "~/.local/bin/nm-popup",
+    "on-click-right": "kitty -T \"Network Manager\" -e \"nmtui\""
   },
   // Power profile (power-profiles-daemon). Click: menu to pick a profile.
   // Not the built-in "power-profiles-daemon" module: its click handler only
