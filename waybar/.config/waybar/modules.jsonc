@@ -82,15 +82,9 @@
     // "icon-size": 21,
     "spacing": 8
   },
-  // Clock
+  // Clock - date on hover, full on click
   "clock": {
     // "timezone": "America/New_York",
-    "format": "{:%H:%M %d/%m/%Y}",
-    "tooltip-format": "<big>{:%d/%m/%Y}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "{:%H:%M}"
-  },
-  // Clock without the date (small screens) - date on hover, full on click
-  "clock#short": {
     "format": "{:%H:%M}",
     "tooltip-format": "<big>{:%d/%m/%Y}</big>\n<tt><small>{calendar}</small></tt>",
     "format-alt": "{:%H:%M %d/%m/%Y}"
@@ -99,16 +93,6 @@
   "custom/system": {
     "format": "",
     "tooltip": false
-  },
-  // CPU
-  "cpu": {
-    "format": " {usage}%",
-    "on-click": "kitty -T \"btop\" -e btop"
-  },
-  // Memory
-  "memory": {
-    "format": " {}%",
-    "on-click": "kitty -T \"btop\" -e btop"
   },
   // Harddisc space used
   "disk": {
@@ -120,29 +104,55 @@
   "hyprland/language": {
     "format": "/ K {short}"
   },
-  // CPU / Memory without percentages (small screens)
-  "cpu#mini": {
-    "format": "\uf2db",
-    "on-click": "kitty -T \"btop\" -e btop"
-  },
-  "memory#mini": {
-    "format": "\uf538",
-    "on-click": "kitty -T \"btop\" -e btop"
-  },
-  "group/hardware-mini": {
+  // Status drawer: one pill showing what matters most, click to slide out btop,
+  // the power profile menu and the anti-snooze.
+  "group/status": {
     "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "click-to-reveal": true
+    },
     "modules": [
-      "cpu#mini",
-      "memory#mini"
-    ]
-  },
-  // Group Hardware
-  "group/hardware": {
-    "orientation": "inherit",
-    "modules": [
+      "custom/status",
       "cpu",
-      "memory"
+      "memory",
+      "custom/power-profile",
+      "custom/anti-snooze"
     ]
+  },
+  "custom/status": {
+    "exec": "~/.config/waybar/scripts/status",
+    "return-type": "json",
+    "restart-interval": 5,
+    // {text} is the power profile dot; the spacing lines it up with the icon.
+    "format": "<span letter_spacing=\"4403\">{icon}</span>{text}",
+    "format-icons": {
+      "load": "\uf2db",
+      "awake": "\uf0f4",
+      "performance": "\uf135",
+      "normal": "\uf1de"
+    }
+  },
+  "cpu": {
+    "format": " {usage}%",
+    "on-click": "kitty -T \"btop\" -e btop"
+  },
+  "memory": {
+    "format": " {}%",
+    "on-click": "kitty -T \"btop\" -e btop"
+  },
+  "custom/anti-snooze": {
+    "exec": "~/.config/waybar/scripts/anti-snooze",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "format": "{icon}",
+    "format-icons": {
+      "on": "󰅶",
+      "off": "󰒲"
+    },
+    "on-click": "~/.config/waybar/scripts/anti-snooze toggle"
   },
   // Network
   "custom/network": {
@@ -232,15 +242,6 @@
     "format": "{user}",
     "interval": 60,
     "icon": false,
-  },
-  // Idle Inhibator
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "tooltip": true,
-    "format-icons": {
-      "activated": "󰅶",
-      "deactivated": "󰒲"
-    },
   },
   "custom/music": {
     "format": "{}",

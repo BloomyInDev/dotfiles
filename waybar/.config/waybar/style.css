@@ -24,6 +24,7 @@
  * ----------------------------------------------------- */
 
 @define-color crust     #232634;
+@define-color base      #303446;
 @define-color surface0  #414559;
 @define-color surface1  #51576d;
 @define-color text      #c6d0f5;
@@ -62,18 +63,17 @@ window#waybar {
  * ----------------------------------------------------- */
 
 #window,
-#hardware,
-#hardware-mini,
+#status,
+#custom-status,
 #pulseaudio,
 #custom-network,
 #bluetooth,
-#custom-power-profile,
 #battery,
-#idle_inhibitor,
 #clock,
 #custom-music,
 #custom-system,
-#custom-notification {
+#custom-notification,
+#tray {
     background-color: @pill;
     color: @pilltext;
     border-radius: 15px;
@@ -92,7 +92,7 @@ window#waybar {
 #pulseaudio.muted,
 #battery.charging,
 #battery.plugged,
-#idle_inhibitor.activated,
+#custom-status.awake,
 #custom-notification.notification,
 #custom-notification.dnd-notification,
 #workspaces button.active {
@@ -101,10 +101,21 @@ window#waybar {
 }
 
 /* -----------------------------------------------------
+ * Recipe: warning state
+ * ----------------------------------------------------- */
+
+#custom-status.performance,
+#battery.warning:not(.charging):not(.plugged) {
+    background-color: @yellow;
+    color: @crust;
+}
+
+/* -----------------------------------------------------
  * Recipe: error state
  * ----------------------------------------------------- */
 
 #custom-network.disconnected,
+#custom-status.load,
 #battery.critical:not(.charging) {
     background-color: @red;
     color: @crust;
@@ -170,21 +181,46 @@ window#waybar.empty #window {
 }
 
 /* -----------------------------------------------------
- * Hardware group - children sit inside the parent pill
+ * Status drawer - the handle fills the pill when closed,
+ * the icons slide out inside the same pill
  * ----------------------------------------------------- */
 
-#disk,
-#memory,
-#cpu,
-#language {
+/* Darker than the handle, so the open drawer reads as a separate part. */
+#status {
+    background-color: @base;
+    padding: 0px;
+}
+
+#custom-status {
     margin: 0px;
-    padding: 0px 3px;
+    /* 3px less on the right: the profile dot overhangs the icon by that much. */
+    padding-right: 7px;
+}
+
+/* No dot in this state, so no overhang. */
+#custom-status.performance {
+    padding-right: 10px;
+}
+
+#cpu,
+#memory,
+#custom-power-profile,
+#custom-anti-snooze {
+    padding: 0px 7px;
     font-size: 16px;
     color: @pilltext;
 }
 
-#language {
-    margin-right: 3px;
+#cpu {
+    padding-left: 12px;
+}
+
+#custom-anti-snooze {
+    padding-right: 12px;
+}
+
+#custom-anti-snooze.on {
+    color: @accent;
 }
 
 /* -----------------------------------------------------
@@ -217,15 +253,6 @@ window#waybar.empty #window {
 }
 
 /* -----------------------------------------------------
- * Idle inhibitor - the Nerd Font zzz/coffee glyphs carry
- * ~2px of left bearing, shift them back to the centre
- * ----------------------------------------------------- */
-
-#idle_inhibitor {
-    padding: 2px 12px 2px 8px;
-}
-
-/* -----------------------------------------------------
  * Exit - a round accent button, not a pill
  * ----------------------------------------------------- */
 
@@ -241,13 +268,8 @@ window#waybar.empty #window {
 }
 
 /* -----------------------------------------------------
- * Tray - bare icons, no pill
+ * Tray
  * ----------------------------------------------------- */
-
-#tray {
-    margin: 8px 5px 8px 0px;
-    padding: 0px 4px;
-}
 
 #tray > .passive {
     -gtk-icon-effect: dim;

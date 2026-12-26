@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Waybar anti-snooze button: no argument prints its state as JSON, `toggle`
+# flips it. Holds a systemd idle inhibitor, which hypridle respects, instead of
+# waybar's idle_inhibitor, whose state other modules cannot read. As a user unit
+# it also outlives waybar restarts.
+
+UNIT=waybar-anti-snooze
+
+if [[ $1 == toggle ]]; then
+    if systemctl --user --quiet is-active "$UNIT"; then
+        systemctl --user stop "$UNIT"
+    else
+        systemd-run --user --quiet --collect --unit="$UNIT" \
+            systemd-inhibit --what=idle --mode=block --who=waybar \
+            --why="Anti-snooze button" sleep infinity
+    fi
+    pkill -RTMIN+8 -x waybar # matches "signal": 8 in modules.jsonc
+    pkill -USR1 -f 'waybar/scripts/status$'
+elif systemctl --user --quiet is-active "$UNIT"; then
+    echo '{"alt": "on", "class": "on", "tooltip": "Anti-snooze: on"}'
+else
+    echo '{"alt": "off", "class": "off", "tooltip": "Anti-snooze: off"}'
+fi

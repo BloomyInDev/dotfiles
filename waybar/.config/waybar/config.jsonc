@@ -1,70 +1,28 @@
-[
-  // ----------------------------------------------------------------
-  // Main screen (eDP-1) - full module set
-  // ----------------------------------------------------------------
-  {
-    "name": "main",
-    "output": ["eDP-1"],
-    "layer": "top",
-    "margin-top": 0,
-    "margin-bottom": 0,
-    "margin-left": 2,
-    "margin-right": 2,
-    "spacing": 0,
-    "include": [
-      "~/.config/waybar/modules.jsonc"
-    ],
-    "modules-left": [
-      "hyprland/window"
-    ],
-    "modules-center": [
-      "ext/workspaces"
-    ],
-    "modules-right": [
-      "pulseaudio",
-      "custom/network",
-      "group/hardware",
-      "custom/power-profile",
-      "battery",
-      "idle_inhibitor",
-      "clock",
-      "custom/notification",
-      "tray",
-      "custom/exit"
-    ]
-  },
-  // ----------------------------------------------------------------
-  // Secondary screens - trimmed: cpu/mem icons only, title truncated
-  // ----------------------------------------------------------------
-  {
-    "name": "small",
-    "output": ["!eDP-1", "*"],
-    "layer": "top",
-    "margin-top": 0,
-    "margin-bottom": 0,
-    "margin-left": 2,
-    "margin-right": 2,
-    "spacing": 0,
-    "include": [
-      "~/.config/waybar/modules.jsonc"
-    ],
-    "modules-left": [
-      "hyprland/window"
-    ],
-    "modules-center": [
-      "ext/workspaces"
-    ],
-    "modules-right": [
-      "pulseaudio",
-      "custom/network",
-      "group/hardware",
-      "custom/power-profile",
-      "battery",
-      "idle_inhibitor",
-      "clock#short",
-      "custom/notification",
-      "tray",
-      "custom/exit"
-    ]
-  }
-]
+{
+  // Same bar on every screen
+  "layer": "top",
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "margin-left": 2,
+  "margin-right": 2,
+  "spacing": 0,
+  "include": [
+    "~/.config/waybar/modules.jsonc"
+  ],
+  "modules-left": [
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "ext/workspaces"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "custom/network",
+    "group/status",
+    "battery",
+    "clock",
+    "custom/notification",
+    "tray",
+    "custom/exit"
+  ]
+}

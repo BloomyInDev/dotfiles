@@ -13,5 +13,7 @@ render() {
 render
 gdbus monitor --system --dest net.hadess.PowerProfiles |
     while read -r line; do
-        [[ $line == *ActiveProfile* ]] && render
+        [[ $line == *ActiveProfile* ]] || continue
+        render
+        pkill -USR1 -f 'waybar/scripts/status$' # its dot shows the profile too
     done

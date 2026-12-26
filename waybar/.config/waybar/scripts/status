@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Waybar status pill, the handle of the status drawer: shows the one thing worth
+# knowing right now (heavy load > anti-snooze > performance on battery), with
+# everything in the tooltip. The text is the power profile dot, two stacked
+# circles that letter spacing pulls back over the corner of the icon.
+# scripts/anti-snooze and scripts/power-profile send SIGUSR1 to redraw at once.
+
+INTERVAL=5
+LOAD_LIMIT=90 # percent, CPU or memory
+
+prev_total=0 prev_idle=0 cpu=0
+
+read_cpu() {
+    local user nice system idle iowait irq softirq steal total
+    read -r _ user nice system idle iowait irq softirq steal _ </proc/stat
+    total=$((user + nice + system + idle + iowait + irq + softirq + steal))
+    idle=$((idle + iowait))
+    if ((total > prev_total)); then
+        cpu=$((100 - 100 * (idle - prev_idle) / (total - prev_total)))
+    fi
+    prev_total=$total prev_idle=$idle
+}
+
+read_memory() {
+    awk '/^MemTotal/ {t = $2} /^MemAvailable/ {a = $2}
+         END {printf "%d", 100 * (t - a) / t}' /proc/meminfo
+}
+
+on_battery() {
+    local supply
+    for supply in /sys/class/power_supply/*; do
+        [[ $(<"$supply/type") == Mains ]] && [[ $(<"$supply/online") == 0 ]] && return 0
+    done
+    return 1
+}
+
+render() {
+    local memory profile snooze=off class=normal
+    read_cpu
+    memory=$(read_memory)
+    # busctl, not powerprofilesctl: the latter starts Python every time.
+    profile=$(busctl --system get-property net.hadess.PowerProfiles \
+        /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile 2>/dev/null)
+    profile=${profile#s \"} profile=${profile%\"}
+    systemctl --user --quiet is-active waybar-anti-snooze && snooze=on
+
+    if ((cpu >= LOAD_LIMIT || memory >= LOAD_LIMIT)); then
+        class=load
+    elif [[ $snooze == on ]]; then
+        class=awake
+    elif [[ $profile == performance ]] && on_battery; then
+        class=performance
+    fi
+
+    jq -nc --arg c "$class" --arg cpu "$cpu" --arg memory "$memory" \
+        --arg profile "${profile:-unknown}" --arg snooze "$snooze" \
+        '# Dot colour per profile (Catppuccin red, peach, green), and the colour of
+        # the gap around it: the pill behind it, except on red, where a red dot
+        # would vanish. The performance state needs no dot, it already says so.
+        {performance: "#e78284", balanced: "#ef9f76", "power-saver": "#a6d189"}[$profile] as $dot
+        | {normal: "#414559", awake: "#babbf1", load: "#232634"}[$c] as $gap
+        | {text: (if $dot and $gap then
+              "<span color=\"\($gap)\" size=\"10pt\" rise=\"7004\" line_height=\"0.1\" letter_spacing=\"-19610\">●</span>"
+              + "<span color=\"\($dot)\" size=\"6.3pt\" rise=\"8745\" line_height=\"0.1\">●</span>"
+            else "" end),
+          alt: $c, class: $c,
+          tooltip: "CPU: \($cpu)%\nMemory: \($memory)%\nPower profile: \($profile)\nAnti-snooze: \($snooze)"}'
+}
+
+trap : USR1
+# First sample over a short window, otherwise it is the average since boot.
+read_cpu
+sleep 0.5
+# render fails once waybar is gone (closed pipe), which ends the script.
+while render; do
+    sleep "$INTERVAL" &
+    wait $! # unlike a plain sleep, `wait` returns as soon as SIGUSR1 arrives
+done
