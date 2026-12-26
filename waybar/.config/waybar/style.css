@@ -104,7 +104,6 @@ window#waybar {
  * Recipe: warning state
  * ----------------------------------------------------- */
 
-#custom-status.performance,
 #battery.warning:not(.charging):not(.plugged) {
     background-color: @yellow;
     color: @crust;
@@ -195,11 +194,6 @@ window#waybar.empty #window {
     margin: 0px;
     /* 3px less on the right: the profile dot overhangs the icon by that much. */
     padding-right: 7px;
-}
-
-/* No dot in this state, so no overhang. */
-#custom-status.performance {
-    padding-right: 10px;
 }
 
 #cpu,
