@@ -142,7 +142,7 @@ end, { release = true })
 hl.bind("Print", hl.dsp.exec_cmd(apps.screenshot))
 
 -- Lock on laptop close
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(apps.lock .. " --immediate"), { locked = true })
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(apps.lock .. " --grace 0"), { locked = true })
 hl.bind("XF86PowerOff", hl.dsp.exec_cmd(apps.logout))
 bind("SHIFT + P", hl.dsp.exec_cmd(apps.logout))
 bind("XF86PowerOff", hl.dsp.exec_cmd(apps.lock))
