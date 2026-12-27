@@ -1,0 +1,13 @@
+[org/gnome/shell]
+enabled-extensions=['hyprlock-look@bloomyindev.me']
+# Keep loading after a GNOME major update; the extension fails soft.
+disable-extension-version-validation=true
+
+[org/gnome/login-screen]
+enable-fingerprint-authentication=true
+enable-password-authentication=true
+logo=''
+
+# Same scale as Hyprland; GNOME would pick 125% on this panel.
+[org/gnome/desktop/interface]
+scaling-factor=uint32 1

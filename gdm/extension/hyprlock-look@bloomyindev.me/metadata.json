@@ -1,0 +1,8 @@
+{
+    "uuid": "hyprlock-look@bloomyindev.me",
+    "name": "Hyprlock look",
+    "description": "Makes the GDM login screen look like the hyprlock config",
+    "shell-version": ["51"],
+    "session-modes": ["gdm"],
+    "url": "https://bloomyindev.me"
+}

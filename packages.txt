@@ -14,6 +14,10 @@ waybar
 wlogout
 swaync
 
+# Login screen (make gdm)
+gdm
+fprintd
+
 # Applications referenced by conf/vars.lua
 kitty
 thunar

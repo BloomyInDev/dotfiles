@@ -1,0 +1,53 @@
+/* Values mirror ~/.config/hypr/hyprlock.conf */
+
+.hl-background {
+    background-color: #151515;
+    background-image: url("file:///usr/share/backgrounds/Sunset.jpg");
+    background-size: cover;
+}
+
+.hl-clock {
+    color: rgb(200, 200, 200);
+    font-family: "Fira Sans";
+    font-weight: 600;
+    font-size: 55pt;
+    padding-top: 50px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.login-dialog .login-dialog-prompt-layout { width: 480px; }
+.login-dialog .login-dialog-input-well { margin: 0; }
+.login-dialog .login-dialog-prompt-entry-area { margin: 0; width: 300px; height: 50px; }
+
+.login-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+    background-color: rgb(255, 255, 255);
+    border: 3px solid rgb(21, 21, 21);
+    border-radius: 999px;
+    box-shadow: none;
+    color: rgb(10, 10, 10);
+    caret-color: transparent;
+    font-size: 14pt;
+    padding: 0 20px;
+}
+
+.login-dialog .hl-checking .login-dialog-prompt-entry,
+.login-dialog .hl-checking .login-dialog-prompt-entry:insensitive { border-color: rgb(204, 136, 34); }
+.login-dialog .hl-failed .login-dialog-prompt-entry,
+.login-dialog .hl-failed .login-dialog-prompt-entry:focus { border-color: rgb(204, 34, 34); }
+
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text { color: rgb(10, 10, 10); font-style: italic; padding: 0; margin: 0; }
+
+.login-dialog .login-dialog-message,
+.login-dialog .caps-lock-warning-label {
+    color: rgb(200, 200, 200);
+    font-family: "Fira Sans";
+    font-weight: 600;
+    font-size: 14pt;
+    padding-top: 6px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+.login-dialog .login-dialog-message-warning { color: rgb(255, 110, 110); }

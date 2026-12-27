@@ -1,6 +1,6 @@
 # Stow wrapper. `make help` lists what is available.
 #
-# Every top-level directory except docs/ is a stow package. Act on all of
+# Every top-level directory except docs/ and gdm/ is a stow package. Act on all of
 # them, or on a subset:
 #
 #     make install
@@ -10,14 +10,15 @@
 TARGET ?= $(HOME)
 AUR    ?= yay
 
-# Stow packages: top-level dirs, minus docs/ and anything hidden.
+# Stow packages: top-level dirs, minus docs/, gdm/ (system files, see `make gdm`)
+# and anything hidden.
 ALL_PKG := $(shell find . -mindepth 1 -maxdepth 1 -type d \
-             -not -name '.*' -not -name docs -printf '%f\n' | sort)
+             -not -name '.*' -not -name docs -not -name gdm -printf '%f\n' | sort)
 PKG     ?= $(ALL_PKG)
 
 STOW := stow --target=$(TARGET) --dir=$(CURDIR)
 
-.PHONY: help install remove reinstall list check deps claude-skills
+.PHONY: help install remove reinstall list check deps claude-skills gdm
 
 help:
 	@echo "make install    [PKG=...]  symlink packages into $(TARGET)"
@@ -27,6 +28,7 @@ help:
 	@echo "make list                  list available packages"
 	@echo "make deps                  install packages.txt with $(AUR)"
 	@echo "make claude-skills         link ~/.agents/skills into ~/.claude/skills"
+	@echo "make gdm                   install the GDM login screen look (sudo)"
 	@echo
 	@echo "PKG defaults to every package: $(ALL_PKG)"
 
@@ -57,6 +59,10 @@ claude-skills:
 	  ln -sfn "../../.agents/skills/$$(basename $$s)" "$(TARGET)/.claude/skills/$$(basename $$s)"; \
 	done
 	@echo "linked $(TARGET)/.agents/skills/* into $(TARGET)/.claude/skills"
+
+# Installs to /usr/share and /etc, which stow cannot do. Does not enable GDM.
+gdm:
+	sudo ./gdm/install.sh
 
 deps:
 	@command -v $(AUR) >/dev/null || { echo "$(AUR) not found, install it first"; exit 1; }

@@ -19,10 +19,13 @@ My personal Hyprland setup, based around Arch Linux, the Hyprland suite, waybar,
 | `claude`  | `~/.claude`        | Claude Code settings, hooks and statusline        |
 | `agents`  | `~/.agents`        | Skills shared by every agent, linked into `~/.claude/skills` by `make claude-skills` |
 
+`gdm/` is not a stow package: it holds the GDM login screen look, matched to
+hyprlock, and installs system files with `make gdm`. See [gdm/README.md](gdm/README.md).
+
 ## Install
 
 Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level
-directory is a stow package whose inner structure mirrors `$HOME`.
+directory except `docs/` and `gdm/` is a stow package whose inner structure mirrors `$HOME`.
 
 ```bash
 sudo pacman -S stow make
