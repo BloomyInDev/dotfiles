@@ -21,7 +21,7 @@ local autostart = {
 	"udiskie -aNs",
 	"clipse -listen",
 	"bitwarden-desktop",
-	"galaxybudsclient",
+	"galaxybudsclient /StartMinimized", -- Undocumented flag: tray only, no window
 	"kdeconnectd",
 	"kbuildsycoca6",
 	"kwalletd6",
@@ -35,25 +35,4 @@ hl.on("hyprland.start", function()
 	for _, cmd in ipairs(autostart) do
 		hl.exec_cmd(cmd)
 	end
-end)
-
--- Galaxy Buds Manager has no "start minimized" option, but it does have
--- MinimizeToTray enabled, so closing the window only sends it to the tray --
--- the app keeps running. Close it the first time it appears so it starts out
--- of the way. Only fires once, so opening it later from the tray still works.
-local budsClosed = false
-
-hl.on("window.open", function(w)
-	if budsClosed or w == nil or w.class ~= "GalaxyBudsClient" then
-		return
-	end
-
-	budsClosed = true
-
-	-- The close has to be deferred. Dispatching it directly inside the
-	-- window.open callback does nothing -- the event fires (verified), but the
-	-- client ignores a close request that early. Half a second is enough.
-	hl.timer(function()
-		hl.dispatch(hl.dsp.window.close({ window = w }))
-	end, { timeout = 500, type = "oneshot" })
 end)
